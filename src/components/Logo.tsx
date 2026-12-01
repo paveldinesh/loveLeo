@@ -5,7 +5,7 @@ interface LogoProps {
 
 export function Logo({ size = "sm", className = "" }: LogoProps) {
   const dimensions =
-    size === "lg" ? "w-[180px] h-auto" : "w-20 h-12";
+    size === "lg" ? "w-[220px] md:w-[260px] h-auto" : "w-20 h-12";
 
   return (
     <svg
