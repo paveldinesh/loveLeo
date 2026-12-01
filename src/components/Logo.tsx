@@ -1,0 +1,41 @@
+interface LogoProps {
+  size?: "sm" | "lg";
+  className?: string;
+}
+
+export function Logo({ size = "sm", className = "" }: LogoProps) {
+  const dimensions =
+    size === "lg" ? "w-[180px] h-auto" : "w-20 h-12";
+
+  return (
+    <svg
+      viewBox="0 0 180 112"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`${dimensions} text-berry ${className}`}
+      role="img"
+      aria-label="Love, Leo"
+    >
+      <text
+        x="12"
+        y="52"
+        className="font-script fill-current"
+        fontSize="56"
+        fontWeight="700"
+        letterSpacing="-0.5"
+      >
+        love,
+      </text>
+      <text
+        x="48"
+        y="96"
+        className="font-script fill-current"
+        fontSize="56"
+        fontWeight="700"
+        letterSpacing="-0.5"
+      >
+        leo
+      </text>
+    </svg>
+  );
+}
