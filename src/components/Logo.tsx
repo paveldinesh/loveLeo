@@ -22,8 +22,9 @@ export function Logo({ size = "sm", className = "" }: LogoProps) {
       aria-label="Love, Leo"
     >
       <text
-        x="12"
-        y="52"
+        x="76"
+        y="48"
+        textAnchor="middle"
         className="font-script fill-current"
         fontSize="56"
         fontWeight="700"
@@ -32,8 +33,9 @@ export function Logo({ size = "sm", className = "" }: LogoProps) {
         love,
       </text>
       <text
-        x="48"
-        y="96"
+        x="104"
+        y="94"
+        textAnchor="middle"
         className="font-script fill-current"
         fontSize="56"
         fontWeight="700"

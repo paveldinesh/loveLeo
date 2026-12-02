@@ -68,12 +68,12 @@ export function LoadingScreen() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-canvas transition-opacity duration-[400ms] ${
+      className={`fixed inset-0 z-50 flex h-[100dvh] w-screen items-center justify-center bg-canvas transition-opacity duration-[400ms] ${
         fadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      <div className="animate-fade-in">
-        <div className="motion-safe:animate-logo-pulse">
+      <div className="animate-fade-in flex items-center justify-center">
+        <div className="motion-safe:animate-logo-pulse flex items-center justify-center">
           <Logo size="lg" />
         </div>
       </div>
