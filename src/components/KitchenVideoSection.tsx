@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 export function KitchenVideoSection() {
@@ -97,7 +98,7 @@ export function KitchenVideoSection() {
       className="border-b border-berry/14 bg-canvas py-[72px] md:py-[120px]"
     >
       <div
-        className={`mx-auto max-w-content px-4 md:px-6 ${
+        className={`mx-auto max-w-[920px] px-4 md:px-6 ${
           reducedMotion
             ? ""
             : `transition-all duration-[600ms] ease-out ${
@@ -119,7 +120,7 @@ export function KitchenVideoSection() {
           </h2>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-[minmax(0,480px)_1fr] md:items-start md:gap-12">
+        <div className="grid gap-6 min-[900px]:grid-cols-[480px_1fr] min-[900px]:items-start min-[900px]:gap-12">
           {/* 1:1 square video frame */}
           <div className="relative aspect-square w-full max-w-[480px] overflow-hidden rounded-[4px] border border-berry/14 bg-blush">
             {videoMissing ? (
@@ -221,8 +222,8 @@ export function KitchenVideoSection() {
           </div>
 
           {/* Caption block — top-aligned with video */}
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 md:flex-nowrap">
+          <div className="max-w-[36ch] space-y-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 min-[900px]:flex-nowrap">
               <a
                 href="https://www.instagram.com/loveleo_byleonalishoy/"
                 target="_blank"
@@ -240,10 +241,46 @@ export function KitchenVideoSection() {
                 Follow along
               </a>
             </div>
-            <p className="max-w-md text-16 text-ink/85">
+            <p className="text-16 text-ink/85">
               Quiet mornings roasting nuts, folding warm granola, and packing
               every jar by hand.
             </p>
+            <div>
+              <Link
+                href="/about"
+                className="inline-flex min-h-[44px] items-center gap-2 font-serif text-17 font-medium text-berry underline decoration-berry/40 underline-offset-4 transition-colors hover:text-cherry hover:decoration-cherry focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry focus-visible:ring-offset-[3px] focus-visible:ring-offset-canvas"
+              >
+                <span>Read the full story</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+
+            {/* Static hand-drawn spoon doodle below caption */}
+            <div className="pt-4">
+              <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                role="presentation"
+                className="h-14 w-14 -rotate-[8deg] text-berry/35"
+              >
+                <path
+                  d="M22 10C16 11 13 18 16 24C19 29 26 28 29 22C31 17 28 9 22 10Z"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M27 25C34 33 42 43 50 53"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
           </div>
         </div>
       </div>

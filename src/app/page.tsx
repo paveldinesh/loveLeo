@@ -65,8 +65,41 @@ export default function HomePage() {
               ))}
             </ul>
 
-            <div className="mt-10 flex justify-center">
-              <CherryIllustration variant="full" />
+            <div className="mt-10 flex items-center justify-between gap-6">
+              <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                role="presentation"
+                className="hidden h-14 w-14 shrink-0 rotate-[6deg] text-berry/35 md:block"
+              >
+                <path
+                  d="M18 48C22 36 30 25 42 14"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M26 36C20 31 19 23 24 19C29 22 30 30 26 36Z"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M34 25C39 20 47 21 50 26C44 30 37 29 34 25Z"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+
+              <div className="flex flex-1 justify-center">
+                <CherryIllustration variant="full" />
+              </div>
             </div>
           </div>
         </div>
@@ -178,7 +211,7 @@ export default function HomePage() {
               friends and family grew into a pantry built on simple ingredients
               and slow, nourished living.
             </p>
-            <div>
+            <div className="flex items-center gap-8">
               <Link
                 href="/about"
                 className="inline-flex min-h-[44px] items-center gap-2 font-serif text-17 font-medium text-berry underline decoration-berry/40 underline-offset-4 transition-colors hover:text-cherry hover:decoration-cherry"
@@ -186,6 +219,36 @@ export default function HomePage() {
                 <span>Read the full story</span>
                 <span aria-hidden="true">→</span>
               </Link>
+
+              <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                role="presentation"
+                className="hidden h-14 w-14 shrink-0 text-berry/35 sm:block"
+              >
+                <path
+                  d="M22 14H42"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M20 19H44V44C44 48 41 51 37 51H27C23 51 20 48 20 44V19Z"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M24 27C29 28 35 27 40 28"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              </svg>
             </div>
           </div>
 

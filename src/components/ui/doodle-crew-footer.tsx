@@ -21,13 +21,38 @@ export function DoodleCrewFooter() {
             Join me on this journey towards slow and nourished living.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Button href="/#pantry" variant="primary">
-              Shop the pantry
-            </Button>
-            <Button href="/about" variant="secondary">
-              Read our story
-            </Button>
+          <div className="flex flex-wrap items-center gap-6">
+            <div className="flex flex-wrap items-center gap-3">
+              <Button href="/#pantry" variant="primary">
+                Shop the pantry
+              </Button>
+              <Button href="/about" variant="secondary">
+                Read our story
+              </Button>
+            </div>
+
+            <svg
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              role="presentation"
+              className="hidden h-10 w-10 shrink-0 text-berry/35 sm:block"
+            >
+              <path
+                d="M20 6C14 13 10 20 10 26C10 31.5 14.5 34 20 34C25.5 34 30 31.5 30 26C30 20 26 13 20 6Z"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M20 19C19.5 23 20 26 20.5 29"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
         </div>
 

@@ -8,6 +8,7 @@ interface ScrollRevealProps {
 }
 
 export function ScrollReveal({ hero, nextSection }: ScrollRevealProps) {
+  const heroWrapRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -34,13 +35,13 @@ export function ScrollReveal({ hero, nextSection }: ScrollRevealProps) {
       once: true,
     });
 
-    // Fallback in case LoadingScreen already cleared before mount
     const fallbackTimer = setTimeout(startEffect, 3000);
 
     const updateProgress = () => {
       rafRef.current = null;
-      const vh = window.innerHeight || 1;
-      const next = Math.min(1, Math.max(0, window.scrollY / vh));
+      const heroHeight =
+        heroWrapRef.current?.offsetHeight || window.innerHeight || 1;
+      const next = Math.min(1, Math.max(0, window.scrollY / heroHeight));
       if (Math.abs(next - lastProgressRef.current) > 0.001) {
         lastProgressRef.current = next;
         setProgress(next);
@@ -73,14 +74,17 @@ export function ScrollReveal({ hero, nextSection }: ScrollRevealProps) {
     };
   }, []);
 
+  // On mobile, #pantry sits above the fading sticky hero so hero text never ghosts over #pantry
   const heroStyle = active
     ? isMobile
       ? {
-          opacity: 1 - progress,
-          pointerEvents: progress >= 0.999 ? ("none" as const) : undefined,
+          opacity: Math.max(0, 1 - progress * 1.4),
+          visibility: progress >= 0.72 ? ("hidden" as const) : undefined,
+          pointerEvents: progress >= 0.72 ? ("none" as const) : undefined,
         }
       : {
           clipPath: `inset(0 0 ${progress * 100}% 0)`,
+          visibility: progress >= 0.999 ? ("hidden" as const) : undefined,
           pointerEvents: progress >= 0.999 ? ("none" as const) : undefined,
         }
     : undefined;
@@ -94,9 +98,12 @@ export function ScrollReveal({ hero, nextSection }: ScrollRevealProps) {
   return (
     <div className="relative bg-canvas">
       <div
+        ref={heroWrapRef}
         className={
           active
-            ? "sticky top-0 z-[1] h-[90vh] min-h-[560px]"
+            ? `sticky top-0 h-[90vh] min-h-[560px] ${
+                isMobile ? "z-0" : "z-[1]"
+              }`
             : "relative z-[1]"
         }
         style={heroStyle}
@@ -105,7 +112,9 @@ export function ScrollReveal({ hero, nextSection }: ScrollRevealProps) {
       </div>
 
       <div
-        className="relative z-0 min-h-[100svh] bg-canvas"
+        className={`relative min-h-[100svh] bg-canvas ${
+          active && isMobile ? "z-[1]" : "z-0"
+        }`}
         style={nextStyle}
       >
         {nextSection}
