@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Button } from "@/components/Button";
-import { Logo } from "@/components/Logo";
 
 const PANTRY_LINKS = [
   "Peanut Butter",
@@ -17,13 +16,10 @@ export function DoodleCrewFooter() {
     <footer className="border-t border-berry/12 bg-canvas text-ink">
       <div className="mx-auto max-w-content px-6 pb-8 pt-16 md:pt-20">
         {/* Top brand tagline + actions */}
-        <div className="flex flex-col gap-6 border-b border-berry/12 pb-12 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-md space-y-4">
-            <Logo size="sm" />
-            <p className="font-serif text-20 text-berry md:text-28">
-              Join me on this journey towards slow and nourished living.
-            </p>
-          </div>
+        <div className="flex flex-col gap-6 border-b border-berry/12 pb-10 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-md font-serif text-20 text-berry md:text-28">
+            Join me on this journey towards slow and nourished living.
+          </p>
 
           <div className="flex flex-wrap items-center gap-3">
             <Button href="/#pantry" variant="primary">
@@ -36,9 +32,9 @@ export function DoodleCrewFooter() {
         </div>
 
         {/* Navigation columns */}
-        <div className="grid gap-10 py-12 sm:grid-cols-2 md:grid-cols-4">
-          <div className="space-y-3">
-            <p className="font-script text-28 font-bold text-berry">
+        <div className="grid gap-10 py-10 sm:grid-cols-2 md:grid-cols-4">
+          <div className="space-y-2">
+            <p className="font-serif text-20 font-medium text-berry">
               love, leo
             </p>
             <p className="max-w-xs text-14 text-ink/85">
