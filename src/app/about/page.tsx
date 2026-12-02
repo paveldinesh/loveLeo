@@ -9,10 +9,8 @@ export const metadata: Metadata = {
     "How Love, Leo grew out of a desire for wholesome, mindful eating and cooking for friends and family.",
 };
 
-const LETTER_PARAGRAPHS = [
-  "Love, Leo grew out of my own desire to get healthier and eat cleaner. The more time I spent in the kitchen, the more I fell in love with the idea of wholesome, mindful eating.",
-  "I've always loved cooking for friends and family and sharing the joys of goodness with you. Join me on this journey towards slow and nourished living.",
-];
+const LETTER_BODY =
+  "grew out of my own desire to get healthier and eat cleaner. The more time I spent in the kitchen, the more I fell in love with the idea of wholesome, mindful eating. I've always loved cooking for friends and family and sharing the joys of good food. And now I'd love to share a taste of that goodness with you. Join me on this journey towards slow and nourished living.";
 
 const VALUES = [
   {
@@ -70,7 +68,14 @@ export default function AboutPage() {
       <section className="bg-canvas py-16 md:py-24">
         <div className="mx-auto max-w-content px-6">
           <div className="mx-auto max-w-2xl">
-            <Letter paragraphs={LETTER_PARAGRAPHS} signature="Love, Leo" />
+            <h2 className="mb-8 font-serif text-28 font-medium text-berry md:text-40">
+              A little dream, made with love.
+            </h2>
+            <Letter
+              openingBrand="Love, Leo"
+              body={LETTER_BODY}
+              signature="Love, Leo"
+            />
           </div>
         </div>
       </section>

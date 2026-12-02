@@ -95,7 +95,9 @@ export function ScrollReveal({ hero, nextSection }: ScrollRevealProps) {
     <div className="relative bg-canvas">
       <div
         className={
-          active ? "sticky top-0 z-[1] h-[100svh]" : "relative z-[1]"
+          active
+            ? "sticky top-0 z-[1] h-[90vh] min-h-[560px]"
+            : "relative z-[1]"
         }
         style={heroStyle}
       >

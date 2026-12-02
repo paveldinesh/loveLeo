@@ -5,14 +5,19 @@ interface LogoProps {
 
 export function Logo({ size = "sm", className = "" }: LogoProps) {
   const dimensions =
-    size === "lg" ? "w-[220px] md:w-[260px] h-auto" : "w-20 h-12";
+    size === "lg"
+      ? "w-[220px] md:w-[260px] h-auto"
+      : "w-[76px] h-[32px] md:w-[96px] md:h-[40px]";
 
   return (
     <svg
       viewBox="0 0 180 112"
+      width={size === "lg" ? 260 : 96}
+      height={size === "lg" ? 162 : 40}
+      preserveAspectRatio="xMidYMid meet"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`${dimensions} text-berry ${className}`}
+      className={`${dimensions} shrink-0 text-berry ${className}`}
       role="img"
       aria-label="Love, Leo"
     >

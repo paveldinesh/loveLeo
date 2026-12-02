@@ -37,6 +37,7 @@ const config: Config = {
       },
       opacity: {
         "12": "0.12",
+        "14": "0.14",
       },
       keyframes: {
         "fade-up": {

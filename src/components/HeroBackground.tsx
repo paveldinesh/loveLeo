@@ -16,7 +16,7 @@ export function HeroBackground() {
       sizes="100vw"
       onLoad={notifyLoaded}
       onError={notifyLoaded}
-      className="object-cover object-center"
+      className="object-cover object-center md:object-[center_70%]"
     />
   );
 }

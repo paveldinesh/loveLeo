@@ -2,142 +2,186 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
-
-const navLinks = [
-  { href: "/#pantry", label: "Pantry" },
-  { href: "/about", label: "Our story" },
-];
 
 export function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const isAbout = pathname === "/about";
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
-      setPastHero(window.scrollY >= window.innerHeight * 0.85);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const closeMenu = () => {
+    setMenuOpen(false);
+    requestAnimationFrame(() => {
+      menuButtonRef.current?.focus();
+    });
+  };
+
   useEffect(() => {
+    if (!menuOpen) return;
+    closeButtonRef.current?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMenuOpen(false);
+        closeMenu();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [menuOpen]);
 
-  const showSolidHeader = !isHome || scrolled || menuOpen;
-  const showHeaderLogo = !isHome || pastHero;
+  const showSolidHeader = !isHome || scrolled;
 
   return (
     <header
-      className={`${
-        isHome ? "fixed inset-x-0 top-0" : "sticky top-0"
-      } z-40 transition-colors duration-200 ${
+      className={`fixed inset-x-0 top-0 z-40 h-[68px] transition-colors duration-200 md:h-[84px] ${
         showSolidHeader
-          ? "border-b border-berry/12 bg-canvas"
+          ? "border-b border-berry/14 bg-canvas"
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-content items-center justify-between px-6 py-3">
+      <div className="mx-auto flex h-full max-w-content items-center justify-between gap-6 px-4 md:px-6">
         <Link
           href="/"
-          className={`inline-flex min-h-[44px] items-center rounded-md px-1 transition-opacity duration-300 ${
-            showHeaderLogo ? "opacity-100" : "pointer-events-none opacity-0"
-          }`}
-          aria-hidden={!showHeaderLogo}
-          tabIndex={showHeaderLogo ? undefined : -1}
+          aria-current={isHome ? "page" : undefined}
+          className="relative inline-flex h-[32px] shrink-0 items-center transition-transform duration-200 after:absolute after:-inset-y-1.5 after:inset-x-0 hover:-rotate-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry focus-visible:ring-offset-[3px] focus-visible:ring-offset-canvas motion-reduce:transition-none motion-reduce:hover:rotate-0 md:h-[40px]"
           aria-label="Love, Leo home"
         >
           <Logo size="sm" />
         </Link>
 
-        {/* Desktop navigation — plain text links */}
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="inline-flex min-h-[44px] items-center text-16 font-medium text-berry transition-colors hover:text-cherry"
-            >
-              {link.label}
-            </Link>
-          ))}
+        {/* Desktop navigation */}
+        <nav
+          aria-label="Main"
+          className="hidden items-center gap-[28px] md:flex"
+        >
+          <Link
+            href="/#pantry"
+            className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-berry decoration-cherry decoration-2 underline-offset-4 hover:underline focus-visible:underline"
+          >
+            Pantry
+          </Link>
+          <Link
+            href="/about"
+            aria-current={isAbout ? "page" : undefined}
+            className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-berry decoration-cherry decoration-2 underline-offset-4 hover:underline focus-visible:underline"
+          >
+            Our story
+          </Link>
+          <Link
+            href="/#pantry"
+            className="relative inline-flex h-9 items-center justify-center rounded-full bg-berry px-4 text-[15px] font-medium text-canvas decoration-cherry decoration-2 underline-offset-4 transition-colors after:absolute after:-inset-y-1 after:inset-x-0 hover:bg-cherry hover:underline focus-visible:underline"
+          >
+            Shop
+          </Link>
         </nav>
 
         {/* Mobile menu button */}
         <button
+          ref={menuButtonRef}
           type="button"
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-berry md:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-sheet"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label="Open menu"
+          onClick={() => setMenuOpen(true)}
         >
-          {menuOpen ? (
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="h-6 w-6"
-              aria-hidden="true"
-            >
-              <path
-                d="M6 6L18 18M18 6L6 18"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-              />
-            </svg>
-          ) : (
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="h-6 w-6"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 8H20M4 16H20"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-              />
-            </svg>
-          )}
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="h-6 w-6"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 8H20M4 16H20"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+            />
+          </svg>
         </button>
       </div>
 
-      {/* Mobile sheet menu */}
+      {/* Full-height mobile sheet on canvas */}
       {menuOpen && (
         <div
           id="mobile-nav-sheet"
-          className="border-t border-berry/12 bg-canvas px-6 py-4 md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+          className="fixed inset-0 z-50 flex flex-col bg-canvas md:hidden"
         >
-          <nav aria-label="Mobile primary" className="flex flex-col gap-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="inline-flex min-h-[44px] items-center border-b border-berry/12 py-2 text-16 font-medium text-berry last:border-b-0"
+          <div className="flex h-[68px] items-center justify-between border-b border-berry/14 px-4">
+            <Link
+              href="/"
+              onClick={() => setMenuOpen(false)}
+              className="relative inline-flex h-[32px] items-center after:absolute after:-inset-y-1.5 after:inset-x-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry focus-visible:ring-offset-[3px] focus-visible:ring-offset-canvas"
+              aria-label="Love, Leo home"
+            >
+              <Logo size="sm" />
+            </Link>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={closeMenu}
+              aria-label="Close menu"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-berry"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="h-6 w-6"
+                aria-hidden="true"
               >
-                {link.label}
-              </Link>
-            ))}
+                <path
+                  d="M6 6L18 18M18 6L6 18"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <nav
+            aria-label="Main"
+            className="flex flex-1 flex-col justify-center gap-6 px-6"
+          >
+            <Link
+              href="/#pantry"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex min-h-[44px] items-center font-serif text-28 text-berry decoration-cherry decoration-2 underline-offset-4 hover:underline focus-visible:underline"
+            >
+              Pantry
+            </Link>
+            <Link
+              href="/about"
+              aria-current={isAbout ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex min-h-[44px] items-center font-serif text-28 text-berry decoration-cherry decoration-2 underline-offset-4 hover:underline focus-visible:underline"
+            >
+              Our story
+            </Link>
+            <Link
+              href="/#pantry"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex min-h-[44px] items-center font-serif text-28 text-berry decoration-cherry decoration-2 underline-offset-4 hover:underline focus-visible:underline"
+            >
+              Shop
+            </Link>
           </nav>
         </div>
       )}

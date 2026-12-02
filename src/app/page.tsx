@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CherryIllustration } from "@/components/CherryIllustration";
+import { KitchenVideoSection } from "@/components/KitchenVideoSection";
 import { ProductRow } from "@/components/ProductRow";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { HeroSection7 } from "@/components/ui/hero-section-7";
@@ -12,79 +14,60 @@ export const metadata: Metadata = {
 };
 
 const PANTRY_ITEMS = [
-  {
-    name: "Peanut Butter",
-    description:
-      "Roasted peanuts, stone-ground in small batches with a pinch of sea salt.",
-  },
-  {
-    name: "Granola",
-    description:
-      "Toasted oats, seeds, and nuts lightly sweetened for slow mornings.",
-  },
-  {
-    name: "Date Bites",
-    description:
-      "Soft Medjool dates rolled with toasted nuts and warm kitchen spices.",
-  },
-  {
-    name: "Prune Bites",
-    description:
-      "Rich, chewy prunes blended with whole seeds and dark cocoa.",
-  },
-  {
-    name: "Chocolate Quinoa Crunch",
-    description:
-      "Crisp puffed quinoa folded into smooth dark chocolate.",
-  },
-  {
-    name: "Ellunda",
-    description:
-      "Traditional sesame and jaggery bites, toasted and pressed by hand.",
-  },
-  {
-    name: "Dark Chocolate Peanut Butter",
-    description:
-      "Creamy roasted peanut butter swirled with deep dark chocolate.",
-  },
+  { name: "Peanut Butter", description: "[confirm]" },
+  { name: "Granola", description: "[confirm]" },
+  { name: "Date Bites", description: "[confirm]" },
+  { name: "Prune Bites", description: "[confirm]" },
+  { name: "Chocolate Quinoa Crunch", description: "[confirm]" },
+  { name: "Ellunda", description: "[confirm]" },
+  { name: "Dark Chocolate Peanut Butter", description: "[confirm]" },
 ];
 
 export default function HomePage() {
   const pantrySection = (
     <section
       id="pantry"
-      className="min-h-[100svh] border-b border-berry/12 bg-canvas"
+      className="min-h-[100svh] border-b border-berry/14 bg-canvas pb-16 pt-[72px] md:pb-24 md:pt-[120px]"
     >
-      <div className="mx-auto grid min-h-[100svh] max-w-content md:grid-cols-12">
-        <div className="relative min-h-[260px] md:col-span-5 md:min-h-full">
-          <Image
-            src="/images/placeholder-pantry.jpg"
-            alt="Jar of homemade peanut butter with granola, sesame bites, and dates on a wooden table"
-            fill
-            sizes="(max-width: 768px) 100vw, 42vw"
-            className="object-cover object-center"
-          />
-        </div>
-
-        <div className="flex flex-col justify-center px-6 py-10 md:col-span-7 md:px-12 md:py-12">
-          <div className="mb-6 space-y-1.5">
-            <h2 className="font-serif text-28 font-medium text-berry md:text-40">
-              From the pantry
-            </h2>
-            <p className="max-w-lg text-16 text-ink/85">
-              Everything we make in small batches—honest food meant to be
-              shared at the table.
-            </p>
+      <div className="mx-auto max-w-content px-4 md:px-6">
+        <div className="grid gap-10 md:grid-cols-[42%_1fr] md:items-start md:gap-[80px]">
+          <div className="relative aspect-[4/5] w-full max-h-[640px] overflow-hidden rounded-[4px]">
+            <Image
+              src="/images/placeholder-pantry.jpg"
+              alt="Jar of homemade peanut butter with granola, sesame bites, and dates on a wooden table"
+              fill
+              sizes="(max-width: 768px) calc(100vw - 32px), 42vw"
+              className="object-cover object-center"
+            />
           </div>
 
-          <div>
-            {PANTRY_ITEMS.map((product) => (
-              <ProductRow
-                key={product.name}
-                name={product.name}
-                description={product.description}
-              />
-            ))}
+          <div className="text-left">
+            <h2 className="font-serif text-28 font-medium uppercase tracking-[0.2em] text-berry md:text-40">
+              THE{" "}
+              <span className="mx-2 inline-block -rotate-[6deg] font-script text-40 font-bold normal-case tracking-normal text-berry md:text-56">
+                love, leo
+              </span>{" "}
+              PANTRY
+            </h2>
+
+            <p className="mt-3 mb-8 max-w-[44ch] text-16 text-ink/75">
+              Small-batch nut butters and wholesome snacks, made slowly by hand
+              for your everyday table.
+            </p>
+
+            <ul>
+              {PANTRY_ITEMS.map((item) => (
+                <ProductRow
+                  key={item.name}
+                  name={item.name}
+                  description={item.description}
+                />
+              ))}
+            </ul>
+
+            <div className="mt-10 flex justify-center">
+              <CherryIllustration variant="full" />
+            </div>
           </div>
         </div>
       </div>
@@ -94,6 +77,8 @@ export default function HomePage() {
   return (
     <>
       <ScrollReveal hero={<HeroSection7 />} nextSection={pantrySection} />
+
+      <KitchenVideoSection />
 
       {/* Values bar */}
       <section className="border-b border-berry/12 bg-canvas py-10 md:py-12">
@@ -204,13 +189,13 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative min-h-[320px] md:col-span-6 md:min-h-[420px]">
+          <div className="relative aspect-[4/5] w-full max-h-[640px] overflow-hidden rounded-[4px] md:col-span-6">
             <Image
               src="/images/placeholder-story.jpg"
               alt="Ceramic bowl of homemade date bites rolled with chopped nuts alongside dates, almonds, and cashews"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover object-center"
             />
           </div>
         </div>
