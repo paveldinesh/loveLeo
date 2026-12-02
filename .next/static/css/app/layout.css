@@ -1202,6 +1202,9 @@ video {
 .max-w-\[44ch\] {
   max-width: 44ch;
 }
+.max-w-\[560px\] {
+  max-width: 560px;
+}
 .flex-1 {
   flex: 1 1 0%;
 }
@@ -1465,6 +1468,10 @@ video {
 .object-center {
   -o-object-position: center;
      object-position: center;
+}
+.object-\[center_40\%\] {
+  -o-object-position: center 40%;
+     object-position: center 40%;
 }
 .px-1 {
   padding-left: 0.25rem;
@@ -2324,6 +2331,38 @@ video {
   .md\:text-56 {
     font-size: 3.5rem;
     line-height: 1.08;
+  }
+}
+
+@media (min-width: 1024px) {
+
+  .lg\:mx-0 {
+    margin-left: 0px;
+    margin-right: 0px;
+  }
+
+  .lg\:h-full {
+    height: 100%;
+  }
+
+  .lg\:min-w-\[380px\] {
+    min-width: 380px;
+  }
+
+  .lg\:max-w-none {
+    max-width: none;
+  }
+
+  .lg\:grid-cols-\[45\%_1fr\] {
+    grid-template-columns: 45% 1fr;
+  }
+
+  .lg\:items-stretch {
+    align-items: stretch;
+  }
+
+  .lg\:gap-16 {
+    gap: 4rem;
   }
 }
 

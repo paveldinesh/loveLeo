@@ -30,14 +30,14 @@ export default function HomePage() {
       className="min-h-[100svh] border-b border-berry/14 bg-canvas pb-16 pt-[72px] md:pb-24 md:pt-[120px]"
     >
       <div className="mx-auto max-w-content px-4 md:px-6">
-        <div className="grid gap-10 md:grid-cols-[42%_1fr] md:items-start md:gap-[80px]">
-          <div className="relative aspect-[4/5] w-full max-h-[640px] overflow-hidden rounded-[4px]">
+        <div className="grid gap-10 lg:grid-cols-[45%_1fr] lg:items-stretch lg:gap-16">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[560px] overflow-hidden rounded-[4px] lg:mx-0 lg:h-full lg:min-w-[380px] lg:max-w-none">
             <Image
               src="/images/placeholder-pantry.jpg"
               alt="Jar of homemade peanut butter with granola, sesame bites, and dates on a wooden table"
               fill
-              sizes="(max-width: 768px) calc(100vw - 32px), 42vw"
-              className="object-cover object-center"
+              sizes="(max-width: 1024px) min(100vw - 32px, 560px), 45vw"
+              className="object-cover object-[center_40%]"
             />
           </div>
 
