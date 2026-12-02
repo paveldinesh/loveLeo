@@ -5,6 +5,7 @@ import { CherryIllustration } from "@/components/CherryIllustration";
 import { KitchenVideoSection } from "@/components/KitchenVideoSection";
 import { ProductRow } from "@/components/ProductRow";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { SectionDoodles } from "@/components/SectionDoodles";
 import { HeroSection7 } from "@/components/ui/hero-section-7";
 
 export const metadata: Metadata = {
@@ -27,9 +28,19 @@ export default function HomePage() {
   const pantrySection = (
     <section
       id="pantry"
-      className="min-h-[100svh] border-b border-berry/14 bg-canvas pb-16 pt-[72px] md:pb-24 md:pt-[120px]"
+      className="relative min-h-[100svh] overflow-hidden border-b border-berry/14 bg-canvas pb-16 pt-[72px] md:pb-24 md:pt-[120px]"
     >
-      <div className="mx-auto max-w-content px-4 md:px-6">
+      <SectionDoodles
+        items={[
+          { src: "/images/doodles/doodle-1.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-2.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-4.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-6.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-7.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-9.png", className: "", sizeClass: "" },
+        ]}
+      />
+      <div className="relative z-10 mx-auto max-w-content px-4 md:px-6">
         <div className="grid gap-10 lg:grid-cols-[45%_1fr] lg:items-stretch lg:gap-16">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[560px] overflow-hidden rounded-[4px] lg:mx-0 lg:h-full lg:min-w-[380px] lg:max-w-none">
             <Image
@@ -65,41 +76,8 @@ export default function HomePage() {
               ))}
             </ul>
 
-            <div className="mt-10 flex items-center justify-between gap-6">
-              <svg
-                viewBox="0 0 64 64"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                role="presentation"
-                className="hidden h-14 w-14 shrink-0 rotate-[6deg] text-berry/35 md:block"
-              >
-                <path
-                  d="M18 48C22 36 30 25 42 14"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M26 36C20 31 19 23 24 19C29 22 30 30 26 36Z"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M34 25C39 20 47 21 50 26C44 30 37 29 34 25Z"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-
-              <div className="flex flex-1 justify-center">
-                <CherryIllustration variant="full" />
-              </div>
+            <div className="mt-10 flex justify-center">
+              <CherryIllustration variant="full" />
             </div>
           </div>
         </div>
@@ -114,8 +92,16 @@ export default function HomePage() {
       <KitchenVideoSection />
 
       {/* Values bar */}
-      <section className="border-b border-berry/12 bg-canvas py-10 md:py-12">
-        <div className="mx-auto flex max-w-content flex-col gap-8 px-6 md:flex-row md:items-center md:justify-between">
+      <section className="relative overflow-hidden border-b border-berry/12 bg-canvas py-10 md:py-12">
+        <SectionDoodles
+          items={[
+            { src: "/images/doodles/doodle-1.png", className: "", sizeClass: "" },
+            { src: "/images/doodles/doodle-3.png", className: "", sizeClass: "" },
+            { src: "/images/doodles/doodle-5.png", className: "", sizeClass: "" },
+            { src: "/images/doodles/doodle-8.png", className: "", sizeClass: "" },
+          ]}
+        />
+        <div className="relative z-10 mx-auto flex max-w-content flex-col gap-8 px-6 md:flex-row md:items-center md:justify-between">
           <h2 className="font-serif text-28 font-medium text-berry md:text-40">
             Homemade. Wholesome.
           </h2>
@@ -199,8 +185,17 @@ export default function HomePage() {
       </section>
 
       {/* Story teaser */}
-      <section className="bg-canvas">
-        <div className="mx-auto grid max-w-content md:grid-cols-12 md:items-stretch">
+      <section className="relative overflow-hidden bg-canvas">
+        <SectionDoodles
+          items={[
+            { src: "/images/doodles/doodle-2.png", className: "", sizeClass: "" },
+            { src: "/images/doodles/doodle-4.png", className: "", sizeClass: "" },
+            { src: "/images/doodles/doodle-5.png", className: "", sizeClass: "" },
+            { src: "/images/doodles/doodle-7.png", className: "", sizeClass: "" },
+            { src: "/images/doodles/doodle-9.png", className: "", sizeClass: "" },
+          ]}
+        />
+        <div className="relative z-10 mx-auto grid max-w-content md:grid-cols-12 md:items-stretch">
           <div className="flex flex-col justify-center space-y-6 px-6 py-16 md:col-span-6 md:py-24 md:pr-12">
             <h2 className="font-serif text-28 font-medium text-berry md:text-40">
               From my kitchen to yours.
@@ -211,7 +206,7 @@ export default function HomePage() {
               friends and family grew into a pantry built on simple ingredients
               and slow, nourished living.
             </p>
-            <div className="flex items-center gap-8">
+            <div>
               <Link
                 href="/about"
                 className="inline-flex min-h-[44px] items-center gap-2 font-serif text-17 font-medium text-berry underline decoration-berry/40 underline-offset-4 transition-colors hover:text-cherry hover:decoration-cherry"
@@ -219,36 +214,6 @@ export default function HomePage() {
                 <span>Read the full story</span>
                 <span aria-hidden="true">→</span>
               </Link>
-
-              <svg
-                viewBox="0 0 64 64"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                role="presentation"
-                className="hidden h-14 w-14 shrink-0 text-berry/35 sm:block"
-              >
-                <path
-                  d="M22 14H42"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M20 19H44V44C44 48 41 51 37 51H27C23 51 20 48 20 44V19Z"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M24 27C29 28 35 27 40 28"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
             </div>
           </div>
 

@@ -57,7 +57,7 @@ export function Header() {
         <Link
           href="/"
           aria-current={isHome ? "page" : undefined}
-          className="relative inline-flex h-[32px] shrink-0 items-center transition-transform duration-200 after:absolute after:-inset-y-1.5 after:inset-x-0 hover:-rotate-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry focus-visible:ring-offset-[3px] focus-visible:ring-offset-canvas motion-reduce:transition-none motion-reduce:hover:rotate-0 md:h-[40px]"
+          className="relative inline-flex h-[44px] shrink-0 items-center transition-transform duration-200 hover:-rotate-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry focus-visible:ring-offset-[3px] focus-visible:ring-offset-canvas motion-reduce:transition-none motion-reduce:hover:rotate-0 md:h-[48px]"
           aria-label="Love, Leo home"
         >
           <Logo size="sm" />
@@ -128,7 +128,7 @@ export function Header() {
             <Link
               href="/"
               onClick={() => setMenuOpen(false)}
-              className="relative inline-flex h-[32px] items-center after:absolute after:-inset-y-1.5 after:inset-x-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry focus-visible:ring-offset-[3px] focus-visible:ring-offset-canvas"
+              className="relative inline-flex h-[44px] items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cherry focus-visible:ring-offset-[3px] focus-visible:ring-offset-canvas"
               aria-label="Love, Leo home"
             >
               <Logo size="sm" />

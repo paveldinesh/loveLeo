@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 
 let hasLoadedOnce = false;
+const MIN_DISPLAY_MS = 900;
+const MAX_DISPLAY_MS = 2500;
 
 export function LoadingScreen() {
   const [mounted, setMounted] = useState(false);
@@ -11,6 +13,13 @@ export function LoadingScreen() {
   const [removed, setRemoved] = useState(false);
 
   useEffect(() => {
+    if (!window.location.hash) {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo(0, 0);
+    }
+
     if (hasLoadedOnce) {
       setRemoved(true);
       window.dispatchEvent(new CustomEvent("loading-screen-removed"));
@@ -18,7 +27,9 @@ export function LoadingScreen() {
     }
 
     setMounted(true);
-    let fadeTimer: ReturnType<typeof setTimeout> | undefined;
+    const mountedAt = Date.now();
+    let delayTimer: ReturnType<typeof setTimeout> | undefined;
+    let maxTimer: ReturnType<typeof setTimeout> | undefined;
     let removeTimer: ReturnType<typeof setTimeout> | undefined;
 
     const triggerDismiss = () => {
@@ -31,15 +42,21 @@ export function LoadingScreen() {
       }, 400);
     };
 
-    const onHeroLoaded = () => triggerDismiss();
+    const onHeroLoaded = () => {
+      const elapsed = Date.now() - mountedAt;
+      const remaining = Math.max(0, MIN_DISPLAY_MS - elapsed);
+      delayTimer = setTimeout(triggerDismiss, remaining);
+    };
+
     window.addEventListener("hero-image-loaded", onHeroLoaded, { once: true });
 
     // Dismiss after at most 2.5 seconds
-    fadeTimer = setTimeout(triggerDismiss, 2500);
+    maxTimer = setTimeout(triggerDismiss, MAX_DISPLAY_MS);
 
     return () => {
       window.removeEventListener("hero-image-loaded", onHeroLoaded);
-      if (fadeTimer) clearTimeout(fadeTimer);
+      if (delayTimer) clearTimeout(delayTimer);
+      if (maxTimer) clearTimeout(maxTimer);
       if (removeTimer) clearTimeout(removeTimer);
     };
   }, []);

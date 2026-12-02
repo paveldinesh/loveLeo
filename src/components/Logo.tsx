@@ -7,13 +7,13 @@ export function Logo({ size = "sm", className = "" }: LogoProps) {
   const dimensions =
     size === "lg"
       ? "w-[220px] md:w-[260px] h-auto"
-      : "w-[76px] h-[32px] md:w-[96px] md:h-[40px]";
+      : "w-[110px] h-[44px] md:w-[120px] md:h-[48px]";
 
   return (
     <svg
       viewBox="0 0 180 112"
-      width={size === "lg" ? 260 : 96}
-      height={size === "lg" ? 162 : 40}
+      width={size === "lg" ? 260 : 120}
+      height={size === "lg" ? 162 : 48}
       preserveAspectRatio="xMidYMid meet"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

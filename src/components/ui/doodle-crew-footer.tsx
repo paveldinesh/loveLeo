@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/Button";
+import { SectionDoodles } from "@/components/SectionDoodles";
 
 const PANTRY_LINKS = [
   "Peanut Butter",
@@ -13,46 +14,30 @@ const PANTRY_LINKS = [
 
 export function DoodleCrewFooter() {
   return (
-    <footer className="border-t border-berry/12 bg-canvas text-ink">
-      <div className="mx-auto max-w-content px-6 pb-8 pt-16 md:pt-20">
+    <footer className="relative overflow-hidden border-t border-berry/12 bg-canvas text-ink">
+      <SectionDoodles
+        items={[
+          { src: "/images/doodles/doodle-1.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-2.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-4.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-6.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-8.png", className: "", sizeClass: "" },
+        ]}
+      />
+      <div className="relative z-10 mx-auto max-w-content px-6 pb-8 pt-16 md:pt-20">
         {/* Top brand tagline + actions */}
         <div className="flex flex-col gap-6 border-b border-berry/12 pb-10 md:flex-row md:items-end md:justify-between">
           <p className="max-w-md font-serif text-20 text-berry md:text-28">
             Join me on this journey towards slow and nourished living.
           </p>
 
-          <div className="flex flex-wrap items-center gap-6">
-            <div className="flex flex-wrap items-center gap-3">
-              <Button href="/#pantry" variant="primary">
-                Shop the pantry
-              </Button>
-              <Button href="/about" variant="secondary">
-                Read our story
-              </Button>
-            </div>
-
-            <svg
-              viewBox="0 0 40 40"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              role="presentation"
-              className="hidden h-10 w-10 shrink-0 text-berry/35 sm:block"
-            >
-              <path
-                d="M20 6C14 13 10 20 10 26C10 31.5 14.5 34 20 34C25.5 34 30 31.5 30 26C30 20 26 13 20 6Z"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M20 19C19.5 23 20 26 20.5 29"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-            </svg>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button href="/#pantry" variant="primary">
+              Shop the pantry
+            </Button>
+            <Button href="/about" variant="secondary">
+              Read our story
+            </Button>
           </div>
         </div>
 

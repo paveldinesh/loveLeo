@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { SectionDoodles } from "@/components/SectionDoodles";
 
 export function KitchenVideoSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -95,10 +96,19 @@ export function KitchenVideoSection() {
     <section
       ref={sectionRef}
       aria-labelledby="kitchen-video-heading"
-      className="border-b border-berry/14 bg-canvas py-[72px] md:py-[120px]"
+      className="relative overflow-hidden border-b border-berry/14 bg-canvas py-[72px] md:py-[120px]"
     >
+      <SectionDoodles
+        items={[
+          { src: "/images/doodles/doodle-1.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-3.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-6.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-8.png", className: "", sizeClass: "" },
+          { src: "/images/doodles/doodle-9.png", className: "", sizeClass: "" },
+        ]}
+      />
       <div
-        className={`mx-auto max-w-[920px] px-4 md:px-6 ${
+        className={`relative z-10 mx-auto max-w-[920px] px-4 md:px-6 ${
           reducedMotion
             ? ""
             : `transition-all duration-[600ms] ease-out ${
@@ -253,33 +263,6 @@ export function KitchenVideoSection() {
                 <span>Read the full story</span>
                 <span aria-hidden="true">→</span>
               </Link>
-            </div>
-
-            {/* Static hand-drawn spoon doodle below caption */}
-            <div className="pt-4">
-              <svg
-                viewBox="0 0 64 64"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                role="presentation"
-                className="h-14 w-14 -rotate-[8deg] text-berry/35"
-              >
-                <path
-                  d="M22 10C16 11 13 18 16 24C19 29 26 28 29 22C31 17 28 9 22 10Z"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M27 25C34 33 42 43 50 53"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
             </div>
           </div>
         </div>
